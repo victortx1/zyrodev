@@ -99,6 +99,11 @@ service cloud.firestore {
         return request.resource.data.vipAtivo == true;
       }
 
+      if (added.hasAny(['natal_2026'])
+        && request.time >= timestamp.date(2026, 12, 28)) {
+        return false;
+      }
+
       return added.size() <= 2
         && removed.size() <= 2;
     }

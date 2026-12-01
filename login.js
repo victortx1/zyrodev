@@ -20,6 +20,8 @@ import {
   serverTimestamp
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 import { usuarioEstaBanido } from "./security-utils.js";
+import { NATAL_BADGE_ID, natalBadgeAberto } from "./natal-tema.js";
+import { garantirBadgeNatal } from "./natal-badge.js";
 
 const provider = new GoogleAuthProvider();
 provider.setCustomParameters({ prompt: "select_account" });
@@ -144,7 +146,7 @@ export async function criarOuAtualizarUsuario(user, nomePreferido = "") {
       totalCoins: 0,
       vipAtivo: false,
       vipPagoAtivo: false,
-      badges: [],
+      badges: natalBadgeAberto() ? [NATAL_BADGE_ID] : [],
       criadoEm: serverTimestamp(),
       atualizadoEm: serverTimestamp()
     });
@@ -154,6 +156,7 @@ export async function criarOuAtualizarUsuario(user, nomePreferido = "") {
     if (!existente.email && user.email) updates.email = user.email;
     if (!existente.foto && foto) updates.foto = foto;
     await setDoc(ref, updates, { merge: true });
+    await garantirBadgeNatal(user.uid, existente);
   }
 
   return { ...existente, uid: user.uid, nome, email: user.email || existente.email || "", foto };

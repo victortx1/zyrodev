@@ -139,7 +139,7 @@ body{padding:10px 9px 45px}.banner{height:170px}.content{padding:0 16px 20px}
 import {auth,db} from "./firebase.js";
 import {onAuthStateChanged} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 import {doc,getDoc,runTransaction,increment,serverTimestamp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-import {aplicarTemaNatal} from "./natal-tema.js";
+import {aplicarTemaNatal,NATAL_BADGE_ID,NATAL_BADGE_IMG} from "./natal-tema.js";
 import {isValidUid,sanitizeMediaUrl,sanitizeSocialUrl,createRateLimiter} from "./security-utils.js";
 
 const loadingBox=document.getElementById("loadingBox"),errorBox=document.getElementById("errorBox"),profileCard=document.getElementById("profileCard");
@@ -156,13 +156,13 @@ let usuarioLogado=null,perfilData=null;
 const limitarLike=createRateLimiter(2000);
 
 const BADGES_CONFIG={
-  natal_2026:["./fotos/natal.svg","Natal 2026"],
+  [NATAL_BADGE_ID]:[NATAL_BADGE_IMG,"Natal 2026"],
   fundador:["./fotos/fundador.png","Fundador"],
   copa_do_mundo:["./fotos/copa_do_mundo.png","Copa do Mundo"],
   primeira_temporada:["./fotos/temporada1.png","Primeira Temporada"],
   socio:["./fotos/sociozyro.png","Sócio"],
   patrocinador:["./fotos/sponsor.png","Patrocinador"],
-  criador:["./fotos/criadorzyro.pngz","Criador"],
+  criador:["./fotos/criadorzyro.png","Criador"],
 };
 
 function formatNumber(v){return Number(v||0).toLocaleString("pt-BR")}
@@ -214,7 +214,7 @@ function renderBadges(badges){
   badges.forEach(id=>{
     const cfg=BADGES_CONFIG[id];
     if(!cfg)return;
-    const img=document.createElement("img");img.className="badge-icon";img.src=cfg[0];img.alt=cfg[1];img.title=cfg[1];badgesInline.appendChild(img);
+    const img=document.createElement("img");img.className="badge-icon";img.src=cfg[0];img.alt=cfg[1];img.title=cfg[1];img.onerror=()=>img.remove();badgesInline.appendChild(img);
   });
 }
 function renderSocial(url,label){

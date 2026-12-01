@@ -4,6 +4,13 @@ export const NATAL_BADGE_ID = "natal_2026";
 export const NATAL_TEMA_FIM = new Date("2026-12-27T00:00:00-03:00");
 export const NATAL_BADGE_IMG = "./fotos/zyronatalbg.png";
 
+// Prazo para ganhar o badge: ate o fim do dia 27/12/2026 (horario de Brasilia)
+export const NATAL_BADGE_PRAZO = new Date("2026-12-28T00:00:00-03:00");
+
+export function natalBadgeAberto(agora = new Date()) {
+  return agora < NATAL_BADGE_PRAZO;
+}
+
 export function temaNatalAtivo(agora = new Date()) {
   return agora <= NATAL_TEMA_FIM;
 }

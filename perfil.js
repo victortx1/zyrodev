@@ -2,6 +2,7 @@ import { auth } from "./firebase.js";
 import { onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 import { buscarDadosUsuario, verificarEAtualizarVip } from "./temporada-service.js";
 import { aplicarTemaNatal, NATAL_BADGE_ID, NATAL_BADGE_IMG } from "./natal-tema.js";
+import { garantirBadgeNatal } from "./natal-badge.js";
 import { usuarioEstaBanido, sanitizeMediaUrl } from "./security-utils.js";
 
 const perfilMediaWrap = document.getElementById("perfilMediaWrap");
@@ -193,8 +194,9 @@ onAuthStateChanged(auth, async (user) => {
     }
 
     await verificarEAtualizarVip(user.uid);
-    const dados = await buscarDadosUsuario(user.uid);
+    let dados = await buscarDadosUsuario(user.uid);
     if (usuarioEstaBanido(dados)) { await signOut(auth); window.location.href = "./login.html"; return; }
+    dados = await garantirBadgeNatal(user.uid, dados || {});
     renderizarPerfil(dados || {}, user);
   } catch (error) {
     console.error("Erro ao carregar perfil:", error);

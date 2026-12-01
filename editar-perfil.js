@@ -1,4 +1,5 @@
 import { auth, db } from "./firebase.js";
+import { NATAL_BADGE_ID, natalBadgeAberto } from "./natal-tema.js";
 import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 import { doc, getDoc, setDoc, updateDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 import { truncateText, sanitizeMediaUrl } from "./security-utils.js";
@@ -383,7 +384,7 @@ btnSalvar?.addEventListener("click", async () => {
       uid: usuarioAtual.uid,
       ...dados,
       email: usuarioAtual.email || "",
-      badges: [],
+      badges: natalBadgeAberto() ? [NATAL_BADGE_ID] : [],
       admin: false,
       banido: false,
       moldurasDesbloqueadas: [],
