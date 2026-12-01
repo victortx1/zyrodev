@@ -1,13 +1,50 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
-<head>
+<head><script src="./zyro-update.js"></script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="icon" type="image/png" href="./fotos/zraposa.png">
-  <title>ZYRO PODEPA</title>
+  <title>ZYRO PODEPA 🎄 Natal</title>
   <link rel="stylesheet" href="podepa.css">
+
+  <style id="tema-natal">
+    :root { --natal-red:#e8242b; --natal-green:#1fb455; }
+    body { background-image:
+        radial-gradient(circle at top left, rgba(232,36,43,.18), transparent 34%),
+        radial-gradient(circle at bottom right, rgba(31,180,85,.12), transparent 32%) !important; }
+    .logo { background: linear-gradient(135deg,#e8242b,#ff6a00) !important; color:#fff !important; position:relative; box-shadow:0 0 18px rgba(232,36,43,.6) !important; }
+    .logo::before { content:"🎅"; position:absolute; top:-15px; left:-7px; font-size:20px; transform:rotate(-16deg); }
+    .nav-btn.active { background: linear-gradient(135deg,#e8242b,#ff6a00) !important; color:#fff !important; border-color:transparent !important; }
+    #sendBtn { background: linear-gradient(135deg,#e8242b,#ff6a00) !important; color:#fff !important; box-shadow:0 8px 22px rgba(232,36,43,.4); }
+    .chat-header h1::after { content:" 🎄"; }
+
+    .nt-luzes { position:fixed; top:0; left:0; right:0; height:30px; z-index:60; pointer-events:none; display:flex; justify-content:space-around; }
+    .nt-luzes::before { content:""; position:absolute; left:0; right:0; top:5px; height:12px; border-bottom:2px solid #222; border-radius:0 0 50% 50%/0 0 100% 100%; }
+    .nt-luzes i { width:9px; height:13px; border-radius:50% 50% 55% 55%; margin-top:10px; background:var(--c); box-shadow:0 0 10px 3px var(--c); animation:ntPisca 1.6s ease-in-out infinite; animation-delay:var(--d); }
+    @keyframes ntPisca { 50% { opacity:.25; box-shadow:0 0 2px 0 var(--c); } }
+    #ntNeve { position:fixed; inset:0; width:100%; height:100%; z-index:55; pointer-events:none; }
+
+    .nt-card { margin:14px 0; border-radius:18px; overflow:hidden; position:relative; border:1px solid rgba(232,36,43,.5); box-shadow:0 10px 30px rgba(232,36,43,.25); }
+    .nt-card img { display:block; width:100%; height:110px; object-fit:cover; object-position:center 30%; }
+    .nt-card::after { content:""; position:absolute; inset:0; background:linear-gradient(180deg,transparent 20%,rgba(0,0,0,.88)); }
+    .nt-card div { position:absolute; left:0; right:0; bottom:0; z-index:2; padding:10px 12px; font-size:12px; color:#fff; line-height:1.35; }
+    .nt-card b { display:block; font-size:13px; }
+    .nt-card .nt-cd { color:#ffb3b3; font-weight:700; }
+
+    .nt-quick { display:flex; gap:8px; overflow-x:auto; padding:8px 2px 2px; scrollbar-width:none; }
+    .nt-quick::-webkit-scrollbar { display:none; }
+    .nt-quick button { flex:0 0 auto; cursor:pointer; border:1px solid rgba(232,36,43,.5); background:rgba(232,36,43,.12); color:#fff; font-size:13px; font-weight:600; padding:7px 13px; border-radius:999px; transition:.2s; }
+    .nt-quick button:hover { background:rgba(232,36,43,.35); transform:translateY(-2px); }
+    .nt-quick .nt-santa { background:linear-gradient(135deg,#e8242b,#ff6a00); border-color:transparent; }
+
+    .nt-emoji { position:fixed; z-index:300; font-size:26px; pointer-events:none; animation:ntSobe 2.2s ease-out forwards; }
+    @keyframes ntSobe { to { transform:translate3d(var(--dx),-70vh,0) rotate(var(--r)); opacity:0; } }
+    @media (prefers-reduced-motion: reduce) { #ntNeve{display:none} .nt-luzes i{animation:none} }
+  </style>
 </head>
 <body>
+  <div class="nt-luzes" aria-hidden="true"></div>
+  <canvas id="ntNeve" aria-hidden="true"></canvas>
   <div class="podepa-app">
     <aside class="sidebar" id="sidebar">
       <div class="brand">
@@ -15,6 +52,10 @@
         <div><b>ZYRO PODEPA</b><small>Comunidade de programação</small></div>
       </div>
       <button id="generalBtn" class="nav-btn active"><span>💬</span> Chat Geral</button>
+      <div class="nt-card">
+        <img src="./fotos/festa_natal.jpg" alt="Festa de Natal ZyroDev">
+        <div><b>🎄 Natal na ZyroDev</b><span class="nt-cd" id="ntCd"></span></div>
+      </div>
       <div class="me" id="meBtn" title="Ver meu perfil">
         <img id="myPhoto" src="./fotos/zraposa.png" alt="">
         <span id="myName">Usuário</span>
@@ -49,6 +90,14 @@
           <button id="removeImage" type="button">×</button>
         </div>
 
+        <div class="nt-quick" id="ntQuick">
+          <button type="button" class="nt-santa" id="ntSanta">🎅 Ho ho ho!</button>
+          <button type="button" data-t="🎄 Feliz Natal, galera!">🎄 Feliz Natal</button>
+          <button type="button" data-t="🎁 Meu presente de Natal é aprender a programar!">🎁 Meu presente</button>
+          <button type="button" data-t="⭐ Bom Natal e um ano novo cheio de código limpo!">⭐ Ano novo</button>
+          <button type="button" data-t="❄️">❄️</button>
+          <button type="button" data-t="🦊">🦊</button>
+        </div>
         <form id="messageForm" class="composer">
           <label class="photo-btn" title="Enviar foto (até 20 MB)">
             📷
@@ -68,5 +117,41 @@
   <script type="module" src="podepa.js"></script>
 <script src="./i18n.js"></script>
 <script src="./guia-zyro.js" defer></script>
+
+<script>
+(function(){
+  var L=document.querySelector('.nt-luzes'),cores=['#ff2d2d','#ffd23f','#1fb455','#3da5ff','#ff6a00'];
+  for(var i=0;i<Math.max(12,Math.floor(innerWidth/42));i++){var b=document.createElement('i');b.style.setProperty('--c',cores[i%5]);b.style.setProperty('--d',(i%5)*.3+'s');L.appendChild(b);}
+
+  var cv=document.getElementById('ntNeve'),cx=cv.getContext('2d'),fl=[];
+  function rs(){cv.width=innerWidth;cv.height=innerHeight;}rs();addEventListener('resize',rs);
+  for(var i=0;i<(innerWidth<768?40:80);i++)fl.push({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:Math.random()*2.6+.8,v:Math.random()*1+.5,o:Math.random()*.5+.4,p:Math.random()*6});
+  (function an(){cx.clearRect(0,0,cv.width,cv.height);
+    fl.forEach(function(f){f.p+=.012;f.y+=f.v;f.x+=Math.sin(f.p)*.6;
+      if(f.y>cv.height+5){f.y=-5;f.x=Math.random()*cv.width;}
+      cx.beginPath();cx.arc(f.x,f.y,f.r,0,6.283);cx.fillStyle='rgba(255,255,255,'+f.o+')';cx.fill();});
+    requestAnimationFrame(an);})();
+
+  function tick(){var h=new Date(),a=h.getFullYear(),alvo=new Date(a,11,25);
+    if(h>new Date(a,11,25,23,59,59))alvo=new Date(a+1,11,25);
+    var d=Math.max(0,alvo-h),el=document.getElementById('ntCd');
+    if(el)el.textContent='Faltam '+Math.floor(d/864e5)+'d '+Math.floor(d/36e5)%24+'h '+Math.floor(d/6e4)%60+'m';}
+  tick();setInterval(tick,30000);
+
+  var inp=document.getElementById('messageInput');
+  function add(t){if(!inp)return;inp.value=(inp.value?inp.value+' ':'')+t;
+    inp.dispatchEvent(new Event('input',{bubbles:true}));inp.focus();}
+  function chuva(){var em=['🎄','🎁','❄️','⭐','🦊','🎅'];
+    for(var i=0;i<18;i++){var e=document.createElement('div');e.className='nt-emoji';e.textContent=em[i%6];
+      e.style.left=(10+Math.random()*80)+'vw';e.style.bottom='-30px';
+      e.style.setProperty('--dx',(Math.random()*160-80)+'px');e.style.setProperty('--r',(Math.random()*60-30)+'deg');
+      e.style.animationDelay=Math.random()*.5+'s';document.body.appendChild(e);
+      setTimeout(function(x){x.remove();},3000,e);}}
+  document.getElementById('ntQuick').addEventListener('click',function(ev){
+    var bt=ev.target.closest('button');if(!bt)return;
+    if(bt.id==='ntSanta'){add('🎅 Ho ho ho! Feliz Natal, devs!');}else{add(bt.dataset.t);}
+    chuva();});
+})();
+</script>
 </body>
 </html>

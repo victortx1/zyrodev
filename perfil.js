@@ -1,6 +1,7 @@
 import { auth } from "./firebase.js";
 import { onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 import { buscarDadosUsuario, verificarEAtualizarVip } from "./temporada-service.js";
+import { aplicarTemaNatal, NATAL_BADGE_ID, NATAL_BADGE_IMG } from "./natal-tema.js";
 import { usuarioEstaBanido, sanitizeMediaUrl } from "./security-utils.js";
 
 const perfilMediaWrap = document.getElementById("perfilMediaWrap");
@@ -30,6 +31,7 @@ function renderizarBadges(badges = []) {
   badgesPerfil.innerHTML = "";
 
   const lista = [
+    [NATAL_BADGE_ID, NATAL_BADGE_IMG, "Natal 2026", "Badge Natal"],
     ["fundador", "fotos/fundador.png", "Fundador Zyro", "Badge Fundador"],
     ["copa_do_mundo", "fotos/copa_do_mundo.png", "Copa do Mundo", "Badge Copa do Mundo"],
     ["primeira_temporada", "fotos/temporada1.png", "Conta da Primeira Temporada", "Badge Primeira Temporada"],
@@ -180,6 +182,7 @@ function renderizarPerfil(dados = {}, userAuth) {
 
   renderizarMidiaPerfil(dados, userAuth);
   renderizarBadges(normalizarBadges(dados.badges));
+  aplicarTemaNatal(normalizarBadges(dados.badges));
 }
 
 onAuthStateChanged(auth, async (user) => {

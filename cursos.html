@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 
-<head>
+<head><script src="./zyro-update.js"></script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ZyroDev Cursos</title>
+  <title>ZyroDev 🎄 Cursos de Natal</title>
 
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="icon" type="image/png" href="./fotos/zraposa.png">
@@ -691,13 +691,62 @@
       .card { flex-basis: 78vw; }
       .card-banner { height: 160px; }
     }
-  </style>
+  
+    /* ============ TEMA NATAL ============ */
+    :root { --primary: #e8242b; --secondary: #ff6a00; --verde: #1fb455; }
+    body { background:
+        radial-gradient(circle at top left, rgba(232,36,43,.20), transparent 34%),
+        radial-gradient(circle at bottom right, rgba(31,180,85,.13), transparent 32%),
+        linear-gradient(135deg,#000 0%,#12060a 45%,#000 100%); }
+    .progress span { background: linear-gradient(90deg,#e8242b,#ff6a00); }
+    .card:hover { border-color: rgba(232,36,43,.55); box-shadow: 0 18px 50px rgba(232,36,43,.28); }
+    .card::after { content:"🎁"; position:absolute; top:10px; right:12px; z-index:3; font-size:20px; filter:drop-shadow(0 0 8px rgba(255,59,59,.8)); }
+    .logo-text strong { background: linear-gradient(90deg,#ff3b3b,#ff8f3d); -webkit-background-clip:text; background-clip:text; position:relative; }
+    .logo-text strong::before { content:"🎅"; position:absolute; left:-4px; top:-26px; font-size:22px; transform:rotate(-14deg); -webkit-text-fill-color:initial; }
+    .logo-text { padding-left: 6px; }
+
+    .luzes { position:fixed; top:0; left:0; right:0; height:34px; z-index:50; pointer-events:none; display:flex; justify-content:space-around; }
+    .luzes::before { content:""; position:absolute; left:0; right:0; top:6px; height:14px; border-bottom:2px solid #222; border-radius:0 0 50% 50%/0 0 100% 100%; }
+    .luzes i { width:10px; height:15px; border-radius:50% 50% 55% 55%; margin-top:12px; background:var(--c); box-shadow:0 0 12px 3px var(--c); animation:pisca 1.6s ease-in-out infinite; animation-delay:var(--d); }
+    @keyframes pisca { 50% { opacity:.25; box-shadow:0 0 3px 0 var(--c); } }
+    #neve { position:fixed; inset:0; width:100%; height:100%; z-index:40; pointer-events:none; }
+    .page { padding-top: 52px; }
+
+    .natal-banner { position:relative; border-radius:28px; overflow:hidden; margin-bottom:38px; min-height:300px; display:flex; align-items:flex-end; border:1px solid rgba(255,255,255,.12); box-shadow:0 20px 60px rgba(232,36,43,.25); }
+    .natal-banner img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:center 35%; }
+    .natal-banner::before { content:""; position:absolute; inset:0; z-index:1; background:linear-gradient(180deg,rgba(0,0,0,.05) 0%,rgba(0,0,0,.55) 60%,rgba(0,0,0,.9) 100%); }
+    .natal-info { position:relative; z-index:2; width:100%; padding:28px; display:flex; justify-content:space-between; align-items:flex-end; gap:20px; flex-wrap:wrap; }
+    .natal-info h1 { font-size:clamp(24px,4.4vw,42px); font-weight:800; line-height:1.1; text-shadow:0 0 22px rgba(255,59,59,.85),0 3px 0 #8e0014; }
+    .natal-info p { color:#f1f1f1; margin-top:8px; font-size:15px; max-width:440px; }
+    .contagem { display:flex; gap:10px; margin-top:14px; }
+    .contagem div { min-width:64px; text-align:center; padding:10px 8px; border-radius:14px; background:rgba(0,0,0,.55); border:1px solid rgba(255,255,255,.15); backdrop-filter:blur(8px); }
+    .contagem b { display:block; font-size:24px; font-weight:800; color:#fff; }
+    .contagem span { font-size:11px; color:#ffb3b3; }
+    .presente-btn { border:0; cursor:pointer; color:#fff; font-weight:700; font-size:15px; padding:14px 22px; border-radius:16px; background:linear-gradient(135deg,#e8242b,#ff6a00); box-shadow:0 10px 30px rgba(232,36,43,.5); animation:balanca 2.4s ease-in-out infinite; transition:.25s; }
+    .presente-btn:hover { transform:scale(1.06); }
+    @keyframes balanca { 0%,80%,100%{transform:rotate(0)} 85%{transform:rotate(-6deg)} 90%{transform:rotate(6deg)} 95%{transform:rotate(-4deg)} }
+
+    .presente-modal { position:fixed; inset:0; z-index:200; display:none; align-items:center; justify-content:center; background:rgba(0,0,0,.78); padding:20px; }
+    .presente-modal.ativo { display:flex; }
+    .presente-box { max-width:420px; width:100%; text-align:center; padding:34px 26px; border-radius:26px; background:linear-gradient(180deg,#1a0a0e,#0b0b0b); border:1px solid rgba(232,36,43,.6); box-shadow:0 0 60px rgba(232,36,43,.4); animation:surge .5s cubic-bezier(.16,1,.3,1); }
+    @keyframes surge { from { transform:scale(.6) rotate(-4deg); opacity:0; } }
+    .presente-box .emoji { font-size:64px; }
+    .presente-box h2 { margin:10px 0 8px; font-size:24px; }
+    .presente-box p { color:#ddd; line-height:1.6; font-size:15px; }
+    .presente-box code { display:block; margin-top:14px; padding:12px; border-radius:12px; background:#000; color:#4dff9a; font-family:monospace; font-size:13px; text-align:left; white-space:pre-wrap; }
+    .presente-box button { margin-top:18px; border:0; cursor:pointer; padding:12px 24px; border-radius:14px; font-weight:700; color:#fff; background:linear-gradient(135deg,#1fb455,#0e8a3b); }
+    .confete { position:fixed; top:-12px; z-index:300; width:9px; height:14px; pointer-events:none; animation:cai 2.8s linear forwards; }
+    @keyframes cai { to { transform:translate3d(var(--dx),110vh,0) rotate(720deg); } }
+    @media (prefers-reduced-motion: reduce) { #neve,.luzes i,.presente-btn { animation:none; } #neve { display:none; } }
+</style>
 </head>
 
 <body>
 
   <canvas id="particles"></canvas>
 
+  <div class="luzes" aria-hidden="true"></div>
+  <canvas id="neve" aria-hidden="true"></canvas>
   <div class="page">
     <header>
       <div class="logo-box">
@@ -710,6 +759,24 @@
       <a href="ranking.html" class="ranking-btn">🏆 Ranking dos Estudantes</a>
     </header>
 
+
+    
+    <section class="natal-banner">
+      <img src="./fotos/festa_natal.jpg" alt="Festa de Natal ZyroDev">
+      <div class="natal-info">
+        <div>
+          <h1>🎄 Natal ZyroDev:<br>aprenda de graça!</h1>
+          <p>Escolha um curso, assista as aulas e ganhe seu presente de programador.</p>
+          <div class="contagem" id="contagemNatal">
+            <div><b id="cd-d">0</b><span>dias</span></div>
+            <div><b id="cd-h">0</b><span>horas</span></div>
+            <div><b id="cd-m">0</b><span>min</span></div>
+            <div><b id="cd-s">0</b><span>seg</span></div>
+          </div>
+        </div>
+        <button class="presente-btn" id="abrirPresente" type="button">🎁 Abrir meu presente</button>
+      </div>
+    </section>
 
     <div class="section-top" id="cursos">
       <div class="section-title">
@@ -1248,6 +1315,65 @@
 
 <script src="./i18n.js"></script>
 <script src="./guia-zyro.js" defer></script>
+
+  <div class="presente-modal" id="presenteModal">
+    <div class="presente-box">
+      <div class="emoji">🎅</div>
+      <h2>Ho ho ho, dev!</h2>
+      <p id="presenteMsg"></p>
+      <code id="presenteCodigo"></code>
+      <button type="button" id="fecharPresente">Feliz Natal! 🎄</button>
+    </div>
+  </div>
+
+  <script>
+  (function(){
+    // luzes
+    var L=document.querySelector('.luzes'),cores=['#ff2d2d','#ffd23f','#1fb455','#3da5ff','#ff6a00'];
+    var n=Math.max(12,Math.floor(innerWidth/42));
+    for(var i=0;i<n;i++){var b=document.createElement('i');b.style.setProperty('--c',cores[i%5]);b.style.setProperty('--d',(i%5)*.3+'s');L.appendChild(b);}
+
+    // neve
+    var cv=document.getElementById('neve'),cx=cv.getContext('2d'),fl=[];
+    function rs(){cv.width=innerWidth;cv.height=innerHeight;}rs();addEventListener('resize',rs);
+    for(var i=0;i<(innerWidth<768?45:90);i++)fl.push({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:Math.random()*2.8+.8,v:Math.random()*1+.5,o:Math.random()*.5+.4,p:Math.random()*6});
+    (function an(){cx.clearRect(0,0,cv.width,cv.height);
+      fl.forEach(function(f){f.p+=.012;f.y+=f.v;f.x+=Math.sin(f.p)*.6;
+        if(f.y>cv.height+5){f.y=-5;f.x=Math.random()*cv.width;}
+        cx.beginPath();cx.arc(f.x,f.y,f.r,0,6.283);cx.fillStyle='rgba(255,255,255,'+f.o+')';cx.fill();});
+      requestAnimationFrame(an);})();
+
+    // contagem
+    function tick(){var h=new Date(),a=h.getFullYear(),alvo=new Date(a,11,25,0,0,0);
+      if(h>new Date(a,11,25,23,59,59))alvo=new Date(a+1,11,25);
+      var d=alvo-h;if(d<0)d=0;
+      var q=function(id,v){document.getElementById(id).textContent=v;};
+      q('cd-d',Math.floor(d/864e5));q('cd-h',Math.floor(d/36e5)%24);q('cd-m',Math.floor(d/6e4)%60);q('cd-s',Math.floor(d/1e3)%60);}
+    tick();setInterval(tick,1000);
+
+    // presente
+    var presentes=[
+      {m:'Seu primeiro presente: comece pelo básico e vá devagar. Todo dev já errou muito antes de acertar.',c:'console.log("Feliz Natal, dev! 🎄");'},
+      {m:'Dica de Natal: pratique 30 minutos por dia. É melhor que 5 horas só no domingo.',c:'for (let dia = 1; dia <= 365; dia++) {\n  estudar(30);\n}'},
+      {m:'Papai Noel passou por aqui e deixou um bug a menos no seu código.',c:'if (natal) {\n  bugs = 0;\n  cafe = Infinity;\n}'},
+      {m:'Meta de ano novo: terminar um curso inteiro aqui na ZyroDev. Você consegue!',c:'const meta2027 = "ser dev";\nconsole.log(meta2027);'}
+    ];
+    var modal=document.getElementById('presenteModal');
+    function confete(){var cs=['#ff2d2d','#1fb455','#ffd23f','#fff','#ff6a00'];
+      for(var i=0;i<70;i++){var c=document.createElement('div');c.className='confete';
+        c.style.left=Math.random()*100+'vw';c.style.background=cs[i%5];
+        c.style.setProperty('--dx',(Math.random()*240-120)+'px');
+        c.style.animationDelay=Math.random()*.6+'s';document.body.appendChild(c);
+        setTimeout(function(e){e.remove();},3600,c);}}
+    document.getElementById('abrirPresente').onclick=function(){
+      var p=presentes[Math.floor(Math.random()*presentes.length)];
+      document.getElementById('presenteMsg').textContent=p.m;
+      document.getElementById('presenteCodigo').textContent=p.c;
+      modal.classList.add('ativo');confete();};
+    document.getElementById('fecharPresente').onclick=function(){modal.classList.remove('ativo');};
+    modal.addEventListener('click',function(e){if(e.target===modal)modal.classList.remove('ativo');});
+  })();
+  </script>
 </body>
 
 </html>

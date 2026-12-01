@@ -1,0 +1,17 @@
+body.tema-natal{
+  background:
+    radial-gradient(circle at top left, rgba(214,30,48,.55) 0%, transparent 32%),
+    radial-gradient(circle at bottom right, rgba(20,140,70,.5) 0%, transparent 32%),
+    linear-gradient(135deg,#0b1a12,#14070a) !important;
+}
+body.tema-natal h1,body.tema-natal .nome{
+  text-shadow:0 0 14px rgba(255,209,102,.7);
+}
+body.tema-natal .badge-icon[src*="natal"]{
+  filter:drop-shadow(0 0 8px rgba(255,209,102,.9));
+  animation:natalPulse 2.2s ease-in-out infinite;
+}
+#natal-neve{position:fixed;inset:0;z-index:40;pointer-events:none;overflow:hidden}
+#natal-neve span{position:absolute;top:-24px;color:#fff;animation:natalCai linear infinite}
+@keyframes natalCai{to{transform:translate3d(30px,110vh,0) rotate(360deg)}}
+@keyframes natalPulse{50%{transform:scale(1.15)}}

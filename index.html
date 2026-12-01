@@ -1,11 +1,11 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
-<head>
+<head><script src="./zyro-update.js"></script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
   <link rel="icon" type="image/png" href="./fotos/zraposa.png">
-  <title>ZyroDev</title>
+  <title>ZyroDev 🎄 Festa de Natal</title>
 
   <meta name="description" content="Aprenda programação gratuitamente e evolua com a ZyroDev">
   <meta name="keywords" content="programação, cursos, desenvolvimento, ZyroDev, JavaScript, Python, HTML, CSS">
@@ -2465,100 +2465,24 @@ animation: none !important;
     }
   }
 
-  /* ===== TELA DE ATUALIZAÇÃO ZYRODEV ===== */
-#zyroUpdateOverlay {
-  position: fixed;
-  inset: 0;
-  z-index: 1000001;
-  display: none;
-  align-items: center;
-  justify-content: center;
-  padding: 20px;
-  background:
-    linear-gradient(rgba(0,0,0,.35), rgba(0,0,0,.75)),
-    url("./fotos/atualizacao-zyrodev.png") center center / cover no-repeat;
-}
-
-.zyro-update-content {
-  width: 100%;
-  max-width: 460px;
-  padding: 28px;
-  text-align: center;
-  background: rgba(0,0,0,.82);
-  border: 1px solid rgba(255,106,0,.65);
-  border-radius: 18px;
-  box-shadow: 0 0 35px rgba(255,106,0,.25);
-  backdrop-filter: blur(8px);
-}
-
-.zyro-update-content h2 {
-  color: #ff6a00;
-  font-size: 27px;
-  margin-bottom: 10px;
-}
-
-.zyro-update-content p {
-  color: #fff;
-  font-size: 14px;
-  line-height: 1.6;
-  margin-bottom: 20px;
-}
-
-#zyroUpdateButton {
-  width: 100%;
-  padding: 15px;
-  border: none;
-  border-radius: 10px;
-  background: #ff6a00;
-  color: #000;
-  font-weight: 900;
-  font-size: 16px;
-  cursor: pointer;
-}
-
-#zyroUpdateButton:disabled {
-  opacity: .7;
-  cursor: wait;
-}
-
-#zyroProgressArea {
-  display: none;
-  margin-top: 22px;
-}
-
-.zyro-progress-track {
-  height: 12px;
-  background: #292929;
-  border-radius: 20px;
-  overflow: hidden;
-}
-
-#zyroProgressBar {
-  width: 0%;
-  height: 100%;
-  background: #ff6a00;
-  border-radius: 20px;
-  transition: width 1s linear;
-}
-
-#zyroProgressText {
-  display: block;
-  color: #fff;
-  margin-top: 12px;
-  font-size: 14px;
-}
-
-@media(max-width:600px) {
-  .zyro-update-content {
-    padding: 22px 17px;
+  /* ============ TEMA NATAL ============ */
+  .hero-natal-img { filter: saturate(1.1) brightness(.85); transform: scale(1.04); animation: natalZoom 24s ease-in-out infinite alternate; }
+  @keyframes natalZoom { to { transform: scale(1.12) translateY(-1%); } }
+  .hero .hero-overlay {
+    background:
+      linear-gradient(180deg, rgba(10,0,20,.55) 0%, rgba(10,0,20,.35) 40%, rgba(0,0,0,.78) 85%, #000 100%),
+      radial-gradient(70% 60% at 50% 45%, rgba(0,0,0,.55), transparent 75%);
   }
-
-  .zyro-update-content h2 {
-    font-size: 22px;
-  }
-}
-
-  </style>
+  .hero .hero-title { color: #fff; text-shadow: 0 0 18px rgba(255,40,40,.85), 0 0 42px rgba(255,106,0,.6), 0 4px 0 #b3001b; }
+  .hero .hero-title .accent { color: #ff3b3b; text-shadow: 0 0 18px rgba(255,59,59,.9), 0 0 40px rgba(255,106,0,.7); }
+  .hero .hero-subtitle { color: #fff; text-shadow: 0 2px 12px #000; font-weight: 600; max-width: 520px; }
+  .natal-snow { position: absolute; inset: 0; z-index: 1; pointer-events: none; overflow: hidden; }
+  .natal-snow i { position: absolute; top: -10px; border-radius: 50%; background: #fff; opacity: .85; box-shadow: 0 0 8px #fff; animation: natalFall linear infinite; }
+  @keyframes natalFall { to { transform: translate3d(var(--dx), 105vh, 0); } }
+  .navbar::after { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 4px; background: repeating-linear-gradient(90deg,#ff2d2d 0 18px,#fff 18px 36px,#1fb455 36px 54px); opacity: .9; }
+  .button a, .hero-uiverse-btn { --orange: #ff3b3b; }
+  @media (prefers-reduced-motion: reduce) { .natal-snow, .hero-natal-img { display: none; } }
+</style>
 </head>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 <body>
@@ -2589,36 +2513,7 @@ animation: none !important;
     <img src="./fotos/zraposa.png" alt="ZyroDev">
   </a>
 
-<!-- TELA DE ATUALIZAÇÃO ZYRODEV -->
-<div id="zyroUpdateOverlay">
-  <div class="zyro-update-content">
-
-    <h2>ATUALIZAR ZYRO</h2>
-
-    <p>
-      Uma nova versão da ZyroDev está disponível!
-      Clique abaixo para iniciar a atualização.
-    </p>
-
-    <button id="zyroUpdateButton">
-      ATUALIZAR ZYRO
-    </button>
-
-    <div id="zyroProgressArea">
-      <div class="zyro-progress-track">
-        <div id="zyroProgressBar"></div>
-      </div>
-
-      <span id="zyroProgressText">
-        Preparando atualização... 60 segundos
-      </span>
-    </div>
-
-  </div>
-</div>
-
-
- <section class="menu-icons">
+<section class="menu-icons">
 
   <!-- HOME -->
   <a href="index.html" class="label active" title="Home">
@@ -2667,14 +2562,14 @@ animation: none !important;
 
   <!-- HERO -->
   <section class="hero" id="topo">
-    <video class="hero-video" autoplay muted loop playsinline>
-      <source src="fotos/heero.mp4" type="video/mp4">
-    </video>
+    <img class="hero-video hero-natal-img" src="./fotos/festa_natal.jpg" alt="Festa de Natal ZyroDev">
+    <div class="natal-snow" aria-hidden="true"></div>
 
     <div class="hero-overlay"></div>
 
     <div class="hero-inner">
-      <h1 class="hero-title" data-i18n-html="heroTitle">Aprenda a programar<br>de graça<br>com a <span class="accent">ZyroDev.</span></h1>
+      <h1 class="hero-title">Feliz Natal<br>com a <span class="accent">ZyroDev.</span></h1>
+      <p class="hero-subtitle" style="opacity:1;transform:none;filter:none;animation:none">🎄 Presente de Natal: aprenda a programar de graça e comece o ano novo evoluindo.</p>
 
 <div class="hero-play-row">
 
@@ -2700,7 +2595,7 @@ animation: none !important;
 
 </svg>
 
-<span class="now">EM Cursos</span>
+<span class="now">Ganhe um curso</span>
 <span class="play">Entrar</span>
 
   </button>
@@ -3905,79 +3800,31 @@ document.addEventListener("DOMContentLoaded", () => {
 </script>
 
 
+
+
+<script src="./guia-zyro.js" defer></script>
 <script>
-(() => {
-  const DATA_ATUALIZACAO =
-    new Date("2026-11-20T17:13:00-03:00").getTime();
-
-  const CHAVE = "zyrodev_update_seen_v1";
-
-  const overlay = document.getElementById("zyroUpdateOverlay");
-  const button = document.getElementById("zyroUpdateButton");
-  const progressArea = document.getElementById("zyroProgressArea");
-  const progressBar = document.getElementById("zyroProgressBar");
-  const progressText = document.getElementById("zyroProgressText");
-
-  if (!overlay || !button) return;
-
-  function verificarAtualizacao() {
-    if (Date.now() < DATA_ATUALIZACAO) return;
-
-    if (localStorage.getItem(CHAVE)) return;
-
-    overlay.style.display = "flex";
-
-    // Exibe somente uma vez por visitante nesta versão.
-    localStorage.setItem(CHAVE, "exibido");
+(function(){var c=document.querySelector('.natal-snow');if(!c)return;
+for(var i=0;i<70;i++){var f=document.createElement('i'),z=Math.random()*5+2;
+f.style.cssText='left:'+Math.random()*100+'%;width:'+z+'px;height:'+z+'px;animation-duration:'+(Math.random()*9+7)+'s;animation-delay:-'+Math.random()*14+'s;--dx:'+(Math.random()*120-60)+'px';c.appendChild(f);}})();
+</script>
+<script>
+(function(){
+  function anoNovo(){
+    document.title="ZyroDev 🎆 Feliz Ano Novo";
+    
+    var snow=document.querySelector(".natal-snow");if(snow)snow.remove();
+    var t=document.querySelector(".hero .hero-title");
+    if(t)t.innerHTML='Feliz Ano Novo<br>com a <span class="accent">ZyroDev.</span>';
+    var st=document.querySelector(".hero .hero-subtitle");
+    if(st)st.textContent="🎆 2027 chegou: comece o ano aprendendo a programar de graça.";
+    document.body.classList.add("tema-ano-novo");
   }
-
-  const tempoRestante = DATA_ATUALIZACAO - Date.now();
-
-  if (tempoRestante > 0) {
-    setTimeout(verificarAtualizacao, tempoRestante);
-  } else {
-    verificarAtualizacao();
-  }
-
-  button.addEventListener("click", () => {
-    button.disabled = true;
-    button.textContent = "ATUALIZANDO...";
-
-    progressArea.style.display = "block";
-
-    let segundos = 60;
-
-    progressText.textContent =
-      `Preparando atualização... ${segundos} segundos`;
-
-    const intervalo = setInterval(() => {
-      segundos--;
-
-      const progresso = ((60 - segundos) / 60) * 100;
-
-      progressBar.style.width = progresso + "%";
-
-      progressText.textContent =
-        segundos > 0
-          ? `Atualizando ZyroDev... ${segundos} segundos`
-          : "Atualização concluída!";
-
-      if (segundos <= 0) {
-        clearInterval(intervalo);
-
-        const url = new URL(window.location.href);
-        url.searchParams.set("_zyro", Date.now());
-
-        window.location.replace(url.toString());
-      }
-    }, 1000);
-  });
+  function checar(){ if(window.ZYRO_EVENTO==="ano-novo"||Date.now()>=new Date("2026-12-27T00:00:00-03:00").getTime()) anoNovo(); }
+  checar();
+  var f=new Date("2026-12-27T00:00:00-03:00").getTime()-Date.now();
+  if(f>0&&f<2147483000)setTimeout(checar,f+500);
 })();
 </script>
-
-<script src="./guia-zyro.js" defer></script>
-</body>
-
-<script src="./guia-zyro.js" defer></script>
 </body>
 </html>

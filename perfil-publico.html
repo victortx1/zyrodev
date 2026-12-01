@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
-<head>
+<head><script src="./zyro-update.js"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
 <title>Perfil público | ZyroDev</title>
@@ -139,6 +139,7 @@ body{padding:10px 9px 45px}.banner{height:170px}.content{padding:0 16px 20px}
 import {auth,db} from "./firebase.js";
 import {onAuthStateChanged} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 import {doc,getDoc,runTransaction,increment,serverTimestamp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import {aplicarTemaNatal} from "./natal-tema.js";
 import {isValidUid,sanitizeMediaUrl,sanitizeSocialUrl,createRateLimiter} from "./security-utils.js";
 
 const loadingBox=document.getElementById("loadingBox"),errorBox=document.getElementById("errorBox"),profileCard=document.getElementById("profileCard");
@@ -155,6 +156,7 @@ let usuarioLogado=null,perfilData=null;
 const limitarLike=createRateLimiter(2000);
 
 const BADGES_CONFIG={
+  natal_2026:["./fotos/natal.svg","Natal 2026"],
   fundador:["./fotos/fundador.png","Fundador"],
   copa_do_mundo:["./fotos/copa_do_mundo.png","Copa do Mundo"],
   primeira_temporada:["./fotos/temporada1.png","Primeira Temporada"],
@@ -234,6 +236,7 @@ function renderProfile(data){
 
   const badges=normalizarBadges(data.badges);
   renderBadges(badges);
+  aplicarTemaNatal(badges);
    const corPerfil = data.admin === true ? "#f5c542" : data.patrocinador === true ? "#2563eb" : data.criador === true ? "#a855f7" : "#ffffff";
    nome.style.color = "";
    nome.style.textShadow = corPerfil !== "#ffffff" ? `0 0 14px ${corPerfil}88` : "";

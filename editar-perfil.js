@@ -80,6 +80,14 @@ const MOLDURAS = {
   moldura_delar:{id:"moldura_delar",nome:"Moldura Do DELAR",url:"./fotos/delarr.png",role:"founder",animada:true}
 };
  
+// Itens de Natal (arquivo loja-itens.js)
+(function(){
+  const N = window.ZYRO_LOJA_ITENS || {};
+  (N.frame||[]).forEach(i => { MOLDURAS[i.id] = { id:i.id, nome:i.nome, url:i.url, animada:!!i.animada }; });
+  (N.banner||[]).forEach(i => { BANNERS[i.id] = { id:i.id, nome:i.nome, url:i.url }; });
+  (N.avatar||[]).forEach(i => { FOTOS[i.id] = { id:i.id, nome:i.nome, url:i.url }; });
+})();
+
 let moldurasDisponiveis = [];
 let molduraSelecionada = "";
 
